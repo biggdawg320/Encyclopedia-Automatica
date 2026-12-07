@@ -1,0 +1,10 @@
+title: Overfitting
+summary: When a model learns its training examples so closely, noise included, that it gets worse at the thing that matters, which is predicting data it hasn't seen.
+tags: [machine-learning, generalization, foundations]
+related: [underfitting, regularization, cross-validation, bias-variance-tradeoff, dropout]
+sources:
+  - title: "Hastie, Tibshirani & Friedman (2009), The Elements of Statistical Learning, chapter 7: Model Assessment and Selection"
+    url: https://hastie.su.domains/ElemStatLearn/
+demo:
+  title: Fit a curve, then test it
+  description: Raise the polynomial degree and watch the training error fall while the error on new points eventually climbs.
