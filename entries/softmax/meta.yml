@@ -1,0 +1,10 @@
+title: Softmax
+summary: A function that turns a list of arbitrary scores into probabilities that add up to one. It is how classifiers and language models decide how likely each option is.
+tags: [foundations, probability, language-models]
+related: [temperature-sampling, cross-entropy, attention-mechanism, logistic-regression, large-language-model]
+sources:
+  - title: "Goodfellow, Bengio & Courville (2016), Deep Learning, section 6.2.2.3: Softmax Units"
+    url: https://www.deeplearningbook.org/contents/mlp.html
+demo:
+  title: Turn scores into probabilities
+  description: Drag the scores for five candidate next words, change the temperature, and sample to see how often each word gets picked.
