@@ -1,0 +1,26 @@
+title: Curse of Dimensionality
+summary: The ways data, distances and computation misbehave as the number of variables grows, so methods that work well in two or three dimensions become slow, data-hungry or meaningless in hundreds.
+hook: "finding the 10 nearest of 1,000 random points in a 10-dimensional cube can need a neighbourhood about 63% as wide as the cube itself, an effect of the **curse of dimensionality**"
+kind: concept
+infobox:
+  field: "Mathematics, statistics and machine learning"
+  introduced_by: "Richard Bellman"
+  year: 1957
+  key_results: "Concentration of distances (Beyer et al., 1999)"
+  used_in: "Nearest-neighbour search, dynamic programming, statistical learning"
+tags: [machine-learning, statistics, geometry, foundations]
+related: [k-nearest-neighbors, dimensionality-reduction, principal-component-analysis, overfitting, k-means, embedding]
+sources:
+  - title: "Gorban, Makarov & Tyukin (2020), High-Dimensional Brain in a High-Dimensional World: Blessing of Dimensionality, Entropy 22(1):82"
+    url: https://doi.org/10.3390/e22010082
+  - title: "Beyer, Goldstein, Ramakrishnan & Shaft (1999), When Is “Nearest Neighbor” Meaningful?, Database Theory – ICDT’99, LNCS 1540"
+    url: https://doi.org/10.1007/3-540-49257-7_15
+  - title: "Cornell CS 3780/5780 (Spring 2026), lecture notes: k-nearest neighbors and the curse of dimensionality"
+    url: https://www.cs.cornell.edu/courses/cs3780/2026sp/lectures/lecturenote02_kNN.html
+  - title: "Altman & Krzywinski (2018), The curse(s) of dimensionality, Nature Methods 15:399–400"
+    url: https://doi.org/10.1038/s41592-018-0019-x
+  - title: "Princeton COS 521 (Fall 2015), lecture notes: high-dimensional geometry, curse of dimensionality, dimension reduction"
+    url: https://www.cs.princeton.edu/courses/archive/fall15/cos521/lecnotes/lec12.pdf
+demo:
+  title: Watch distances bunch together
+  description: Slide the number of dimensions and see the distances from one random point to 500 others crowd into a narrow band, until the nearest is barely nearer than the farthest.
