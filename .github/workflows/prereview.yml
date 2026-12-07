@@ -1,0 +1,62 @@
+# Posts an advisory pre-review on each content pull request whose CI passed: AI disclosure,
+# self-review, a re-grade, every cited source checked against the entry's claims, the copy
+# check and related issues. One comment per PR, updated when new commits are pushed.
+#
+# It uses a cheap model (Claude Haiku by default; set the PREREVIEW_MODEL variable to change
+# it) and needs an ANTHROPIC_API_KEY repository secret. Without the secret it does nothing.
+#
+# Security notes:
+# - workflow_run, schedule and workflow_dispatch always use this file and the scripts as they
+#   are on main. It never checks out or runs a PR's code: it reads the PR's files through the
+#   API, as data.
+# - The model only fills in a fixed form; the script writes the comment and escapes every
+#   piece of text in it. Source URLs are fetched over https only, with redirects checked and
+#   private and link-local addresses refused.
+# - The token can comment and read; it can't merge, approve, push or label.
+name: Pre-review
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+  schedule:
+    - cron: '11,41 * * * *'
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number (leave empty to sweep every open content PR)
+        required: false
+
+permissions: {}
+
+concurrency:
+  group: prereview
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - run: npm ci --ignore-scripts --omit=dev
+
+      - run: node scripts/prereview.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PREREVIEW_MODEL: ${{ vars.PREREVIEW_MODEL }}
+          PR: ${{ inputs.pr }}

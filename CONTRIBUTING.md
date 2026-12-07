@@ -138,6 +138,12 @@ steps:                      # 3–20 steps
 
 Each `why` says why the step comes at that point in the route. Steps that name missing entries appear as "not written yet", with a link to ask for them, so a path is also a to-do list. New paths and changes to paths are reviewed by a maintainer. The `create-learning-path` skill describes how to design a good one.
 
+## What happens after you open a pull request
+
+1. CI checks your files (format, sources' format, copies, demos in a browser).
+2. A **pre-review** comment appears: a cheap AI model re-grades the entry and checks each cited source against your claims. It is advice for the maintainer, not a verdict, but it is a good list of things to fix before anyone looks.
+3. A maintainer reviews and approves, and the robot merges content PRs automatically once they are approved and green.
+
 ## Did you know
 
 The main page shows a few "Did you know…" facts every day, taken from the optional `hook` field in each entry's `meta.yml`. A good hook:
