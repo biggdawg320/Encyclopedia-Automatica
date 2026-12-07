@@ -1,0 +1,14 @@
+title: Busy Beaver
+summary: The longest any halting Turing machine with n states can run. Simple to define, impossible to compute in general, and it grows faster than any function a computer can calculate.
+tags: [mathematics, computability, turing-machines, unsolved-problems]
+related: [turing-machine, halting-problem, collatz-conjecture, langtons-ant]
+sources:
+  - title: "Radó (1962), On non-computable functions, Bell System Technical Journal"
+    url: https://doi.org/10.1002/j.1538-7305.1962.tb00480.x
+  - title: "The bbchallenge collaboration (2025), Determination of the fifth Busy Beaver value"
+    url: https://arxiv.org/abs/2509.12337
+  - title: "Aaronson (2020), The Busy Beaver Frontier"
+    url: https://www.scottaaronson.com/papers/bb.pdf
+demo:
+  title: Run the champions
+  description: Watch the record-holding 2-, 3- and 4-state machines fill their tapes, then let the 5-state champion run all 47,176,870 steps.
