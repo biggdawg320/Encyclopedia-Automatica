@@ -1,0 +1,7 @@
+title: Banach–Tarski Paradox
+summary: A theorem saying a solid ball can be cut into five pieces and reassembled, with no stretching, into two balls each the same size as the original. It is true, and the catch is in what counts as a "piece".
+tags: [mathematics, set-theory, geometry, paradoxes]
+related: [axiom-of-choice, measure-theory, infinity, hausdorff-paradox]
+sources:
+  - title: "Tomkowicz & Wagon (2016), The Banach–Tarski Paradox, 2nd edition, Cambridge University Press"
+    url: https://doi.org/10.1017/CBO9781107337145
