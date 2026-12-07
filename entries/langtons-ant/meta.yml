@@ -1,0 +1,12 @@
+title: Langton's Ant
+summary: An imaginary ant on a grid follows two trivial rules. For about ten thousand steps it makes a chaotic mess, then suddenly starts building a perfectly regular highway, and nobody can prove it always will.
+tags: [mathematics, cellular-automata, emergence, unsolved-problems]
+related: [cellular-automaton, conways-game-of-life, busy-beaver, collatz-conjecture, emergence]
+sources:
+  - title: "Langton (1986), Studying artificial life with cellular automata, Physica D"
+    url: https://doi.org/10.1016/0167-2789(86)90237-X
+  - title: "Gajardo, Moreira & Goles (2002), Complexity of Langton's ant, Discrete Applied Mathematics"
+    url: https://doi.org/10.1016/S0166-218X(00)00334-6
+demo:
+  title: Release the ant
+  description: Let the ant run until its highway appears around step 10,000, then try rules with more colours.
