@@ -1,0 +1,12 @@
+title: Double-Slit Experiment
+summary: Light, electrons and even molecules sent through two narrow slits build up a pattern of bright and dark stripes, as waves do, yet each one arrives at a single point, as particles do.
+tags: [quantum-physics, waves, experiments, history]
+related: [qubit, wave-particle-duality, quantum-superposition, decoherence, measurement-problem]
+sources:
+  - title: "Feynman, Leighton & Sands, The Feynman Lectures on Physics, Volume III, chapter 1: Quantum Behavior"
+    url: https://www.feynmanlectures.caltech.edu/III_01.html
+  - title: "Tonomura et al. (1989), Demonstration of single-electron buildup of an interference pattern, American Journal of Physics"
+    url: https://doi.org/10.1119/1.16104
+demo:
+  title: Waves through two slits
+  description: Change the wavelength and the slit spacing, fire particles one at a time, and see what happens when you check which slit each one used.
