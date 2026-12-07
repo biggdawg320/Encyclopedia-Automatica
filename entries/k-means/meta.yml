@@ -1,0 +1,12 @@
+title: K-Means Clustering
+summary: An algorithm that splits data into k groups by repeatedly assigning each point to its nearest centre and moving each centre to the middle of its points.
+tags: [machine-learning, unsupervised-learning, clustering]
+related: [clustering, unsupervised-learning, k-nearest-neighbors, dimensionality-reduction]
+sources:
+  - title: "Lloyd (1982), Least squares quantization in PCM, IEEE Transactions on Information Theory"
+    url: https://doi.org/10.1109/TIT.1982.1056489
+  - title: "MacQueen (1967), Some methods for classification and analysis of multivariate observations"
+    url: https://projecteuclid.org/euclid.bsmsp/1200512992
+demo:
+  title: Watch the centres settle
+  description: Click to add points, choose k, then step through the two moves of the algorithm or let it run.
