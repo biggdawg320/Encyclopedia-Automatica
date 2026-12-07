@@ -1,0 +1,12 @@
+title: Chemical Equilibrium
+summary: The state a reversible reaction settles into when the forward and backward reactions run at the same rate, so the amounts of everything stop changing even though molecules keep reacting.
+tags: [chemistry, thermodynamics, kinetics]
+related: [le-chateliers-principle, reaction-rate, gibbs-free-energy, catalyst, ph]
+sources:
+  - title: "IUPAC Compendium of Chemical Terminology (Gold Book): chemical equilibrium"
+    url: https://doi.org/10.1351/goldbook.C01023
+  - title: "IUPAC Compendium of Chemical Terminology (Gold Book): equilibrium constant"
+    url: https://doi.org/10.1351/goldbook.E02177
+demo:
+  title: Molecules that flip back and forth
+  description: Watch A turn into B and back until the mix stops changing, then disturb it by adding A, removing B or changing the temperature.
