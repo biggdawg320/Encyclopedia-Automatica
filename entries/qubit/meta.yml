@@ -1,0 +1,9 @@
+title: Qubit
+summary: The basic unit of quantum information. Unlike a bit, which is 0 or 1, a qubit can be in a blend of both until it is measured, and qubits can be linked in ways no ordinary bits can.
+tags: [quantum-physics, quantum-computing, information]
+related: [quantum-superposition, quantum-entanglement, decoherence, double-slit-experiment, quantum-computer]
+sources:
+  - title: "Nielsen & Chuang (2010), Quantum Computation and Quantum Information, 10th anniversary edition, chapter 1"
+    url: https://doi.org/10.1017/CBO9780511976667
+  - title: "Schumacher (1995), Quantum coding, Physical Review A (where the word qubit was introduced)"
+    url: https://doi.org/10.1103/PhysRevA.51.2738
