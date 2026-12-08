@@ -1,0 +1,31 @@
+title: Batch Normalization
+summary: A layer that rescales each feature of a neural network to roughly zero mean and unit variance over the current mini-batch, then lets the network rescale it again. It made much deeper networks train faster, and why it works is still debated.
+hook: "the 2015 paper that introduced **batch normalization** reported matching the accuracy of an image classifier with 14 times fewer training steps"
+kind: algorithm
+infobox:
+  task: "Normalising the inputs of a neural-network layer, one feature at a time, to speed up and stabilise training"
+  introduced_by: "Sergey Ioffe and Christian Szegedy"
+  year: "2015 (arXiv February 2015; ICML 2015)"
+  key_parameters: "A small constant epsilon, the mini-batch size, and the momentum of the running averages used at inference; a scale and a shift are learned for each feature"
+  guarantee: "Experimental speed-ups were reported in the original paper; later theory covers only restricted settings, and why it works is debated"
+  variants: "Layer normalization, group normalization, batch renormalization"
+tags: [neural-networks, training, normalization, optimization, deep-learning]
+related: [activation-function, backpropagation, gradient-descent, vanishing-gradient-problem, dropout, layer-normalization, overfitting, adam-optimizer]
+sources:
+  - title: "Ioffe & Szegedy (2015), Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift, ICML 2015 (arXiv:1502.03167)"
+    url: https://arxiv.org/abs/1502.03167
+  - title: "Santurkar, Tsipras, Ilyas & Madry (2018), How Does Batch Normalization Help Optimization?, arXiv:1805.11604"
+    url: https://arxiv.org/abs/1805.11604
+  - title: "Bjorck, Gomes, Selman & Weinberger (2018), Understanding Batch Normalization, arXiv:1806.02375"
+    url: https://arxiv.org/abs/1806.02375
+  - title: "Ba, Kiros & Hinton (2016), Layer Normalization, arXiv:1607.06450"
+    url: https://arxiv.org/abs/1607.06450
+  - title: "Wu & He (2018), Group Normalization, arXiv:1803.08494"
+    url: https://arxiv.org/abs/1803.08494
+  - title: "Ioffe (2017), Batch Renormalization: Towards Reducing Minibatch Dependence in Batch-Normalized Models, arXiv:1702.03275"
+    url: https://arxiv.org/abs/1702.03275
+  - title: "PyTorch documentation, torch.nn.BatchNorm2d (default settings and running statistics)"
+    url: https://docs.pytorch.org/docs/main/generated/torch.nn.BatchNorm2d.html
+demo:
+  title: Re-centre a drifting layer
+  description: Shift and stretch the numbers a layer feeds to a sigmoid, watch its slope collapse, then see batch normalization restore it. Change the batch size and draw new batches to see one example get different outputs.
