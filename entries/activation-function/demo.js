@@ -117,9 +117,6 @@ function drawInset(act) {
   ctx.font = '600 12px system-ui, sans-serif';
   ctx.textAlign = 'left';
   ctx.fillText('The activation function', ix, iy - 22);
-  ctx.fillStyle = MUTED;
-  ctx.font = '11px system-ui, sans-serif';
-  ctx.fillText(act.note, ix, iy - 8);
   ctx.strokeStyle = RULE;
   ctx.lineWidth = 1;
   ctx.strokeRect(ix, iy, size, size);
@@ -218,14 +215,11 @@ function draw() {
 
   drawInset(act);
 
-  // Error readout and message.
-  ctx.fillStyle = INK;
-  ctx.font = '600 13px system-ui, sans-serif';
-  ctx.textAlign = 'left';
-  ctx.fillText(`Error (RMS): ${r.rms.toFixed(3)}`, 566, 246);
+  const summary = `${act.label} activation. Error (RMS): ${r.rms.toFixed(3)}. ${act.note}. ${NOTES[state.act]}`;
+  if (fitOutput.textContent !== summary) fitOutput.textContent = summary;
+
   ctx.fillStyle = MUTED;
-  ctx.font = '12px system-ui, sans-serif';
-  wrap(NOTES[state.act], 566, 266, 148, 15);
+  ctx.textAlign = 'left';
   ctx.font = '11px system-ui, sans-serif';
   ctx.fillText('Toy fit: unit positions fixed, output weights solved by least squares, no gradient training.', PX, ly + 24);
 }
@@ -237,23 +231,6 @@ const NOTES = {
   relu: 'Straight pieces, bent where each unit switches on.',
   gelu: 'Like ReLU, but with smooth bends.',
 };
-
-// Draw text wrapped to a pixel width.
-function wrap(text, x, y, maxWidth, lineHeight) {
-  let row = '';
-  let yy = y;
-  text.split(' ').forEach((word) => {
-    const trial = row ? `${row} ${word}` : word;
-    if (row && ctx.measureText(trial).width > maxWidth) {
-      ctx.fillText(row, x, yy);
-      yy += lineHeight;
-      row = word;
-    } else {
-      row = trial;
-    }
-  });
-  if (row) ctx.fillText(row, x, yy);
-}
 
 function el(tag, props = {}, ...kids) {
   const node = document.createElement(tag);
@@ -305,12 +282,17 @@ unitsBox.addEventListener('change', () => {
   draw();
 });
 
+const fitOutput = el('output');
+fitOutput.setAttribute('aria-atomic', 'true');
+fitOutput.style.flexBasis = '100%';
+
 controls.append(
   el('span', {}, 'Activation:'),
   ...Object.values(actButtons),
   el('label', {}, 'Hidden units ', nRange, nOut),
   el('label', {}, 'Target ', targetSelect),
   el('label', {}, unitsBox, 'Show each unit'),
+  fitOutput,
 );
 
 refreshButtons();
