@@ -1,0 +1,35 @@
+title: Artificial General Intelligence
+summary: AI that could handle a broad range of intellectual tasks, rather than one job. There is no agreed definition, test or date, so the entry sets out the main definitions, a formal measure and the disagreement.
+hook: "the phrase **artificial general intelligence** appeared in a 1997 paper about nanotechnology and international security, long before it became a common name for a goal of AI research"
+kind: concept
+infobox:
+  field: Artificial intelligence
+  introduced_by: "Mark Gubrud used the phrase in 1997, according to Ben Goertzel"
+  named_by: "Shane Legg suggested it as the title of a book of essays edited by Goertzel and Pennachin"
+  year: "1997 (earliest use cited here); no agreed definition"
+  key_results: "Legg and Hutter (2007) proposed a formal measure of universal intelligence that cannot be computed exactly"
+  opposite: "Narrow AI"
+  used_in: "Mission statements of AI labs, such as the OpenAI Charter; surveys of AI researchers"
+tags: [artificial-intelligence, definitions, forecasting, ai-safety, benchmarks]
+related: [ai-alignment, ai-winter, large-language-model, turing-test, chinese-room, reinforcement-learning]
+sources:
+  - title: "Gubrud (1997), Nanotechnology and International Security, draft paper, Fifth Foresight Conference on Molecular Nanotechnology"
+    url: https://www.foresight.org/Conference/MNT05/Papers/Gubrud/index.html
+  - title: "Goertzel, Who coined the term AGI?, blog post"
+    url: https://goertzel.org/?p=173
+  - title: "Heaven (2020), Artificial general intelligence: Are we close, and does it even make sense to try?, MIT Technology Review"
+    url: https://www.technologyreview.com/2020/10/15/1010461/artificial-general-intelligence-robots-ai-agi-deepmind-google-openai/
+  - title: "Legg and Hutter (2007), Universal Intelligence: A Definition of Machine Intelligence, Minds and Machines 17(4); arXiv:0712.3329"
+    url: https://arxiv.org/abs/0712.3329
+  - title: "Morris et al. (2024), Position: Levels of AGI for Operationalizing Progress on the Path to AGI, ICML 2024; arXiv:2311.02462"
+    url: https://arxiv.org/abs/2311.02462
+  - title: "OpenAI, OpenAI Charter"
+    url: https://openai.com/charter/
+  - title: "Hendrycks et al. (2025), A Definition of AGI, arXiv:2510.18212"
+    url: https://arxiv.org/abs/2510.18212
+  - title: "Bubeck et al. (2023), Sparks of Artificial General Intelligence: Early experiments with GPT-4, arXiv:2303.12712"
+    url: https://arxiv.org/abs/2303.12712
+  - title: "Chollet (2019), On the Measure of Intelligence, arXiv:1911.01547"
+    url: https://arxiv.org/abs/1911.01547
+  - title: "Grace et al. (2024), Thousands of AI Authors on the Future of AI, arXiv:2401.02843 (Journal of Artificial Intelligence Research, 2025)"
+    url: https://arxiv.org/abs/2401.02843
