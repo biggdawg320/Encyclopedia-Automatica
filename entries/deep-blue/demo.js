@@ -237,9 +237,8 @@ function draw() {
   if (s.order === 'best') {
     ctx.fillStyle = RUST;
     ctx.font = '12px system-ui, sans-serif';
-    ctx.textAlign = 'right';
-    ctx.fillText('Cheat: uses the true scores. A real program can only guess the best move.', W - 20, H - 6);
     ctx.textAlign = 'left';
+    ctx.fillText('Cheat: uses the true scores. A real program can only guess the best move.', 20, 309);
     ctx.font = '13px system-ui, sans-serif';
   }
   if (s.step >= s.events.length) {
