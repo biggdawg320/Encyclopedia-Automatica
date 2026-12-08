@@ -1,5 +1,5 @@
 title: Batch Normalization
-summary: A layer that rescales each feature of a neural network to zero mean and unit variance over the current mini-batch, then lets the network rescale it again. It made much deeper networks train faster, and why it works is still debated.
+summary: A layer that rescales each feature of a neural network to roughly zero mean and unit variance over the current mini-batch, then lets the network rescale it again. It made much deeper networks train faster, and why it works is still debated.
 hook: "the 2015 paper that introduced **batch normalization** reported matching the accuracy of an image classifier with 14 times fewer training steps"
 kind: algorithm
 infobox:

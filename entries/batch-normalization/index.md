@@ -29,7 +29,7 @@ Santurkar, Tsipras, Ilyas and Madry (2018) disputed the explanation. In a VGG-st
 
 ## Guarantees and cost
 
-During training, the normalized values $\hat x_i$ have mean exactly 0 and variance $\sigma^2/(\sigma^2 + \epsilon)$, just under 1. This holds for the batch at hand, not for the data as a whole, and after $\gamma$ and $\beta$ the outputs have mean $\beta$ and a variance just under $\gamma^2$. If the weights $W$ of the preceding layer are multiplied by a positive constant, the sums $Wu$ are multiplied by it too and normalization removes it (ignoring $\epsilon$); Ioffe and Szegedy use this to argue that larger learning rates are safe. The original paper's evidence for faster training is experimental.
+During training, the normalized values $\hat x_i$ have mean exactly 0 and variance exactly $\sigma^2/(\sigma^2 + \epsilon)$. That is close to 1 only when $\sigma^2$ is much larger than $\epsilon$; it is 0.5 when $\sigma^2 = \epsilon$, and 0 for a batch whose values are all equal. After $\gamma$ and $\beta$ the outputs have mean $\beta$ and variance $\gamma^2\sigma^2/(\sigma^2 + \epsilon)$. These facts hold for the batch at hand, not for the data as a whole. If the weights $W$ of the preceding layer are multiplied by a positive constant, the sums $Wu$ are multiplied by it too and normalization removes it (ignoring $\epsilon$); Ioffe and Szegedy use this to argue that larger learning rates are safe. The original paper's evidence for faster training is experimental.
 
 The cost is small: a few elementwise operations per value, two learned numbers per feature, and two stored running statistics per feature.
 

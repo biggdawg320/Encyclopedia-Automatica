@@ -168,7 +168,7 @@ function drawPanel(top, title, values, mean, pinned) {
   ctx.setLineDash([]);
   text('mean', Math.min(px(mean) + 5, R - 34), top + H - 6, 12, INK, 'left', 600);
   // the values, as dots on the curve
-  ctx.globalAlpha = 0.6;
+  ctx.globalAlpha = 0.85; // the dots blend to about 3.8:1 against the background
   ctx.fillStyle = TEAL;
   values.slice(1).forEach((x) => { ctx.beginPath(); ctx.arc(px(x), py(sigmoid(x), top), 4.5, 0, Math.PI * 2); ctx.fill(); });
   ctx.globalAlpha = 1;
