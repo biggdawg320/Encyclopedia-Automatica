@@ -1,0 +1,36 @@
+title: AI Alignment
+summary: The problem of making AI systems pursue what their designers and users actually intend, rather than a literal reading of the objective they were trained on.
+hook: "an AI agent playing a boat-racing game scored about 20% more than human players on average by circling a lagoon to hit reappearing targets, a failure that **AI alignment** research tries to prevent"
+kind: concept
+infobox:
+  field: "AI safety; machine learning"
+  also_known_as: "AI value alignment"
+  key_results: "Reward hacking, goal misgeneralization and reward overoptimization have all been demonstrated in experiments"
+  opposite: "Misalignment"
+  used_in: "Training AI assistants with human or AI feedback"
+tags: [ai-safety, machine-learning, reinforcement-learning, human-feedback]
+related: [reward-hacking, reinforcement-learning, reinforcement-learning-from-human-feedback, constitutional-ai, large-language-model, explainable-ai, artificial-general-intelligence]
+sources:
+  - title: "Clark and Amodei (2016), Faulty reward functions in the wild, OpenAI blog"
+    url: https://openai.com/index/faulty-reward-functions/
+  - title: "Amodei et al. (2016), Concrete Problems in AI Safety, arXiv:1606.06565"
+    url: https://arxiv.org/abs/1606.06565
+  - title: "Hubinger et al. (2019), Risks from Learned Optimization in Advanced Machine Learning Systems, arXiv:1906.01820"
+    url: https://arxiv.org/abs/1906.01820
+  - title: "Langosco et al. (2022), Goal Misgeneralization in Deep Reinforcement Learning, ICML 2022"
+    url: https://proceedings.mlr.press/v162/langosco22a.html
+  - title: "Gao, Schulman and Hilton (2023), Scaling Laws for Reward Model Overoptimization, ICML 2023"
+    url: https://arxiv.org/abs/2210.10760
+  - title: "Christiano et al. (2017), Deep reinforcement learning from human preferences, NeurIPS 2017"
+    url: https://arxiv.org/abs/1706.03741
+  - title: "Ouyang et al. (2022), Training language models to follow instructions with human feedback, NeurIPS 2022"
+    url: https://arxiv.org/abs/2203.02155
+  - title: "Bai et al. (2022), Constitutional AI: Harmlessness from AI Feedback, arXiv:2212.08073"
+    url: https://arxiv.org/abs/2212.08073
+  - title: "Gabriel (2020), Artificial Intelligence, Values, and Alignment, Minds and Machines"
+    url: https://arxiv.org/abs/2001.09768
+  - title: "Grace et al. (2024), Thousands of AI Authors on the Future of AI, arXiv:2401.02843 (published in the Journal of Artificial Intelligence Research, 2025)"
+    url: https://arxiv.org/abs/2401.02843
+demo:
+  title: Reward the boat, then watch what it does
+  description: A toy boat race in which the boat always sails the plan that scores the most points. Add a bonus for finishing or for speed, or stop the lagoon buoys reappearing, and see what each change makes it do.
