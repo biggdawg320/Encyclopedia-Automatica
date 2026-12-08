@@ -3,7 +3,8 @@
 //
 // For every open content-lane PR whose CI passed, once per commit:
 // - checks the AI disclosure and reads the contributor's self-review grade;
-// - re-grades the entry against the house rubric with a cheap model (Claude Haiku);
+// - re-grades the entry against the house rubric with a cheap model (by default GPT-4.1 mini on
+//   GitHub Models, free with the workflow's own token; Claude Haiku if ANTHROPIC_API_KEY is set);
 // - extracts the entry's checkable claims, reads every cited source, and asks the model which
 //   claims each source supports or contradicts, with a quote that must really appear in the
 //   source, or the verdict doesn't count;
@@ -17,9 +18,9 @@
 // structured answers, and every piece of text in it is escaped. Sources are fetched with the
 // guards in lib/sources.mjs. The comment is advice; it approves and blocks nothing.
 //
-// Inputs (environment): GITHUB_TOKEN, GITHUB_REPOSITORY, ANTHROPIC_API_KEY,
-// PREREVIEW_MODEL (default claude-haiku-5-5), PR (review one PR number), MAX_PRS (default 5),
-// DRY_RUN=1 (print instead of commenting).
+// Inputs (environment): GITHUB_TOKEN (needs models: read), GITHUB_REPOSITORY, ANTHROPIC_API_KEY
+// (optional: use Claude instead of GitHub Models), PREREVIEW_MODEL (default openai/gpt-4.1-mini, or
+// claude-haiku-5-5 with Anthropic), PR (review one PR number), MAX_PRS (default 5), DRY_RUN=1.
 
 import YAML from 'yaml';
 import { classifyPR } from './lib/rules.mjs';
@@ -29,11 +30,16 @@ import { parseSelfReview, verdictFor, RUBRICS } from './lib/selfreview.mjs';
 import { listSlugs, loadEntry } from './lib/entries.mjs';
 import { normalizeText, shingles, similarity } from './lib/duplicates.mjs';
 import { anthropic } from './lib/anthropic.mjs';
+import { DailyLimitError, githubModels } from './lib/ghmodels.mjs';
 import { excerpts, fetchSource, quoteInText } from './lib/sources.mjs';
 
 export const MARKER = '<!-- prereview -->';
 const MAX_CLAIMS = 12;
 const MAX_SOURCES = 10;
+// Prompts stay under GitHub Models' 8,000-input-token limit: about 4 characters a token, with
+// room for the instructions and the claims.
+const EXCERPT_CHARS = 14000;
+const ENTRY_CHARS = 18000;
 const MAINTAINERS = new Set(['OWNER', 'MEMBER', 'COLLABORATOR']);
 const CRITERIA = RUBRICS.article.criteria;
 
@@ -148,7 +154,7 @@ sources: ${JSON.stringify((meta.sources || []).map((s) => s.title))}
 </entry_meta>
 
 <entry_markdown>
-${markdown}
+${markdown.length > ENTRY_CHARS ? `${markdown.slice(0, ENTRY_CHARS)}\n[…the rest of the entry was cut for length]` : markdown}
 </entry_markdown>
 
 Report the claims and the grade with the report_entry tool.`;
@@ -222,7 +228,7 @@ export async function reviewEntry({ ai, meta, markdown, existing, slug }) {
     const got = await fetchSource(src.url);
     const s = { title: src.title, url: src.url, ok: got.ok, problem: got.problem, status: got.status, supports: 0, contradicts: 0, aboutTopic: true, unverified: 0 };
     if (got.ok && got.text.trim().length > 200 && claims.length) {
-      const check = await checkSource(ai, { entryTitle: meta.title, source: src, text: excerpts(got.text, analysis.claims), claims: analysis.claims });
+      const check = await checkSource(ai, { entryTitle: meta.title, source: src, text: excerpts(got.text, analysis.claims, EXCERPT_CHARS), claims: analysis.claims });
       s.aboutTopic = check.aboutTopic;
       for (const r of check.results) {
         if (r.unverified) s.unverified++;
@@ -265,10 +271,10 @@ const PROBLEM = {
   empty: () => '⚠️ almost no text could be read: check by hand',
 };
 
-export function renderComment({ sha, model, usage, disclosure, selfReview, review, related, scan, kind }) {
+export function renderComment({ sha, model, provider, usage, disclosure, selfReview, review, related, scan, kind }) {
   const short = sha.slice(0, 7);
   const lines = [`${MARKER}<!-- prereview:${sha} -->`, '### 🔎 Pre-review', ''];
-  lines.push(`<sub>Automated and advisory: ${safe(model)} read this pull request and its sources at commit \`${short}\`. It can be wrong, and it doesn't approve or block anything; it is here to make the maintainer's review faster.</sub>`, '');
+  lines.push(`<sub>Automated and advisory: ${safe(model)}${provider ? ` (${safe(provider)})` : ''} read this pull request and its sources at commit \`${short}\`. It can be wrong, and it doesn't approve or block anything; it is here to make the maintainer's review faster.</sub>`, '');
 
   const disc = disclosure.ok ? `✅ ${safe(SUPERVISION[disclosure.supervision] || disclosure.supervision)}${disclosure.tools ? ` · ${safe(disclosure.tools, 80)}` : ''}` : `⚠️ ${safe(disclosure.problems.join('; '))}`;
   const self = selfReview ? `${safe(selfReview.verdict || 'no verdict')}${Object.keys(selfReview.scores).length ? ` (${CRITERIA.filter((c) => c in selfReview.scores).map((c) => `${c} ${selfReview.scores[c]}`).join(' · ')})` : ''}` : '⚠️ no article grade report';
@@ -343,12 +349,10 @@ export function renderComment({ sha, model, usage, disclosure, selfReview, revie
 // The sweep
 // ---------------------------------------------------------------------------
 async function main() {
-  if (!process.env.ANTHROPIC_API_KEY) {
-    console.log('ANTHROPIC_API_KEY is not set: no pre-reviews. Add it as a repository secret to turn them on.');
-    return;
-  }
+  // GitHub Models by default (free, the workflow's own token); Claude if an Anthropic key is set.
+  const ai = process.env.ANTHROPIC_API_KEY ? anthropic() : githubModels();
+  console.log(`Pre-reviewing with ${ai.model} on ${ai.provider}.`);
   const gh = client();
-  const ai = anthropic();
   const maxPrs = Number(process.env.MAX_PRS || 5);
   const only = process.env.PR ? Number(process.env.PR) : null;
   const dry = process.env.DRY_RUN === '1';
@@ -401,12 +405,16 @@ async function main() {
         review = await reviewEntry({ ai, meta, markdown, existing, slug });
       }
     } catch (e) {
+      if (e instanceof DailyLimitError) {
+        console.log(`${e.message}: stopping; the remaining PRs are reviewed on a later run.`);
+        break;
+      }
       console.error(`#${n}: review failed: ${e.message}`);
       continue; // try again on the next run
     }
     const search = await getJSON(`/search/issues?q=${encodeURIComponent(`repo:${gh.repo} is:issue is:open "${slug}"`)}&per_page=5`).catch(() => ({ items: [] }));
     const related = (search.items || []).filter((i) => i.number !== n).slice(0, 5);
-    const body = renderComment({ sha, model: ai.model, usage: ai.usage, disclosure, selfReview, review, related, scan, kind });
+    const body = renderComment({ sha, model: ai.model, provider: ai.provider, usage: ai.usage, disclosure, selfReview, review, related, scan, kind });
 
     if (dry) console.log(`--- #${n}\n${body}\n`);
     else if (mine) await gh.request('PATCH', `/repos/{repo}/issues/comments/${mine.id}`, { body });

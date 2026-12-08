@@ -100,15 +100,14 @@ The link preview image is `site/og.png` (1200 × 630).
 - **Contributors** (`/contributors/`, linked from Stats) is built by the deploy job from public GitHub data: each account's pull requests, time to merge, issue claims, how close the files it added are to other entries', grades received and tools named. It is `noindex`, and `optout.yml` lists accounts to leave out. The same data is published as `contributors/dossier.json`.
 - **The weekly digest** (`.github/workflows/digest.yml`) posts a "This week in Encyclopedia Automatica" issue every Monday at about 8 am Toronto time, labelled `digest`, and closes the previous one. Run it by hand from the Actions tab, or preview it with `GITHUB_TOKEN=… node scripts/digest.mjs --dry-run`.
 
-## Pre-reviews (needs an Anthropic API key)
+## Pre-reviews
 
 `.github/workflows/prereview.yml` posts one advisory comment on each content pull request once its CI passes, so you can approve it quickly. It shows the AI disclosure, the contributor's self-review, a re-grade, which of the entry's claims its cited sources support or contradict (with quotes that must really appear in the source), unreadable or broken sources, the copy check and related open issues. It is updated when new commits are pushed, and it never approves or blocks anything.
 
-It uses **Claude Haiku** (`claude-haiku-5-5`), the cheapest Claude model: one call to grade the entry and list its claims, plus one per source, typically 50,000–100,000 tokens per pull request. To turn it on:
+**No setup needed.** It uses **GitHub Models** with the workflow's own token (`models: read`), so there is no API key to add, and the default model, `openai/gpt-4.1-mini`, is in the free low-cost tier. A pull request takes one call to grade the entry and list its claims, plus one per source. The free tier allows 150 calls a day (15 a minute, 8,000 input tokens each), so about 13–15 pull requests a day; past that, the rest are reviewed after the quota resets. Prompts are trimmed to fit the per-call limit.
 
-1. Create an API key at <https://console.anthropic.com/> (Settings → API keys). Consider a separate workspace with a monthly spend limit for it.
-2. In the repository, open **Settings → Secrets and variables → Actions → New repository secret**, name it `ANTHROPIC_API_KEY`, and paste the key.
-3. Optional: to use another model, add a repository **variable** (same page, Variables tab) named `PREREVIEW_MODEL`.
-4. Run it once by hand from **Actions → Pre-review → Run workflow** (optionally with a PR number).
-
-Without the secret the workflow runs and does nothing. Label a PR `no-prereview` to skip it.
+Options:
+- Run it by hand from **Actions → Pre-review → Run workflow** (optionally with a PR number).
+- Pick another GitHub Models model with a repository **variable** `PREREVIEW_MODEL` (Settings → Secrets and variables → Actions → Variables), e.g. `openai/gpt-4.1`.
+- To use Claude instead (Claude Haiku, `claude-haiku-5-5`, paid per token), add an `ANTHROPIC_API_KEY` repository **secret**; it takes over from GitHub Models when present.
+- Label a pull request `no-prereview` to skip it.

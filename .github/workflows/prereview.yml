@@ -2,8 +2,11 @@
 # self-review, a re-grade, every cited source checked against the entry's claims, the copy
 # check and related issues. One comment per PR, updated when new commits are pushed.
 #
-# It uses a cheap model (Claude Haiku by default; set the PREREVIEW_MODEL variable to change
-# it) and needs an ANTHROPIC_API_KEY repository secret. Without the secret it does nothing.
+# It uses a cheap model on GitHub Models (GPT-4.1 mini by default), which is free and uses the
+# workflow's own token (`models: read` below): no API key needed. Free-tier limits allow about
+# 13-15 pull requests a day; past that, the rest wait for the next day's runs. Optional: an
+# ANTHROPIC_API_KEY secret switches it to Claude Haiku. The PREREVIEW_MODEL variable picks
+# another model.
 #
 # Security notes:
 # - workflow_run, schedule and workflow_dispatch always use this file and the scripts as they
@@ -12,7 +15,7 @@
 # - The model only fills in a fixed form; the script writes the comment and escapes every
 #   piece of text in it. Source URLs are fetched over https only, with redirects checked and
 #   private and link-local addresses refused.
-# - The token can comment and read; it can't merge, approve, push or label.
+# - The token can read, comment and call GitHub Models; it can't merge, approve, push or label.
 name: Pre-review
 
 on:
@@ -42,6 +45,7 @@ jobs:
       contents: read
       pull-requests: write
       issues: write
+      models: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

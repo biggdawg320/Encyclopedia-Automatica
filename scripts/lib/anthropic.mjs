@@ -44,5 +44,5 @@ export function anthropic({ apiKey = process.env.ANTHROPIC_API_KEY, model = proc
     }
   }
 
-  return { model, usage, ask };
+  return { model, usage, ask, provider: 'Anthropic' };
 }

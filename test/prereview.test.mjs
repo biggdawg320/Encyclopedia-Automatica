@@ -74,7 +74,8 @@ async function serve(handler) {
   return { server, url: `http://127.0.0.1:${server.address().port}` };
 }
 
-test('end to end: one PR is reviewed, verdicts are checked against the source, the comment is safe', async () => {
+for (const provider of ['GitHub Models', 'Anthropic'])
+test(`end to end (${provider}): one PR is reviewed, verdicts are checked against the source, the comment is safe`, async () => {
   const calls = [];
   const src = await serve((req, res) => (req.url === '/good' ? res.writeHead(200, { 'content-type': 'text/html' }).end(SOURCE) : res.writeHead(404).end()));
   const meta = META.replaceAll('SRC', src.url);
@@ -99,8 +100,10 @@ test('end to end: one PR is reviewed, verdicts are checked against the source, t
   });
   const ai = await serve((req, res, body) => {
     const reqBody = JSON.parse(body);
-    const tool = reqBody.tools[0].name;
-    assert.equal(reqBody.model, 'claude-haiku-5-5');
+    const openai = req.url === '/inference/chat/completions';
+    const tool = openai ? reqBody.tools[0].function.name : reqBody.tools[0].name;
+    assert.equal(reqBody.model, openai ? 'openai/gpt-4.1-mini' : 'claude-haiku-5-5');
+    if (openai) assert.equal(req.headers.authorization, 'Bearer t', 'GitHub Models uses the workflow token');
     const input =
       tool === 'report_entry'
         ? {
@@ -116,13 +119,16 @@ test('end to end: one PR is reviewed, verdicts are checked against the source, t
               { claim: 3, verdict: 'supports', quote: 'Erdős proved the conjecture in 1980.' }, // not in the source: must be dropped
             ],
           };
-    res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ content: [{ type: 'tool_use', name: tool, input }], usage: { input_tokens: 100, output_tokens: 20 } }));
+    const reply = openai
+      ? { choices: [{ message: { tool_calls: [{ type: 'function', function: { name: tool, arguments: JSON.stringify(input) } }] } }], usage: { prompt_tokens: 100, completion_tokens: 20 } }
+      : { content: [{ type: 'tool_use', name: tool, input }], usage: { input_tokens: 100, output_tokens: 20 } };
+    res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(reply));
   });
 
   const run = () =>
     new Promise((resolve) =>
       execFile('node', ['scripts/prereview.mjs'], {
-        env: { PATH: process.env.PATH, GITHUB_TOKEN: 't', GITHUB_REPOSITORY: 'o/r', GITHUB_API_URL: gh.url, ANTHROPIC_API_KEY: 'k', ANTHROPIC_BASE_URL: ai.url, PREREVIEW_ALLOW_LOCAL: '1' },
+        env: { PATH: process.env.PATH, GITHUB_TOKEN: 't', GITHUB_REPOSITORY: 'o/r', GITHUB_API_URL: gh.url, GITHUB_MODELS_URL: ai.url, ...(provider === 'Anthropic' ? { ANTHROPIC_API_KEY: 'k', ANTHROPIC_BASE_URL: ai.url } : {}), PREREVIEW_ALLOW_LOCAL: '1' },
       }, (err, stdout, stderr) => resolve({ code: err?.code || 0, stdout, stderr })),
     );
   // Close the fake servers whatever happens, so a failing assertion can't hang the test run.
@@ -154,8 +160,30 @@ test('end to end: one PR is reviewed, verdicts are checked against the source, t
   }
 });
 
-test('without an API key it does nothing, quietly', async () => {
-  const out = await new Promise((resolve) => execFile('node', ['scripts/prereview.mjs'], { env: { PATH: process.env.PATH } }, (err, stdout) => resolve({ code: err?.code || 0, stdout })));
-  assert.equal(out.code, 0);
-  assert.match(out.stdout, /ANTHROPIC_API_KEY is not set/);
+test("when GitHub Models' daily quota is spent, it stops cleanly and posts nothing half-done", async () => {
+  const posted = [];
+  const gh = await serve((req, res, body) => {
+    const p = req.url.split('?')[0];
+    const json = (code, data) => res.writeHead(code, { 'content-type': 'application/json' }).end(JSON.stringify(data));
+    if (req.method === 'POST') posted.push(p);
+    if (p === '/repos/o/r/pulls') return json(200, [1, 2].map((n) => ({ number: n, state: 'open', draft: false, labels: [], user: { login: 'x' }, author_association: 'NONE', head: { sha: String(n).repeat(64) }, body: '' })));
+    if (/check-runs$/.test(p)) return json(200, { check_runs: [{ app: { slug: 'github-actions' }, status: 'completed', conclusion: 'success' }] });
+    if (/\/comments$/.test(p)) return json(200, []);
+    if (/\/files$/.test(p)) return json(200, [{ filename: 'entries/a/index.md', status: 'added' }, { filename: 'entries/a/meta.yml', status: 'added' }]);
+    if (p.endsWith('/index.md')) return json(200, { content: b64('Some entry text that is long enough to review. '.repeat(10)) });
+    if (p.endsWith('/meta.yml')) return json(200, { content: b64('title: A\nsummary: An entry about a.\n') });
+    return json(404, {});
+  });
+  const ai = await serve((req, res) => res.writeHead(429, { 'retry-after': '3600', 'content-type': 'application/json' }).end('{"error":{"message":"rate limited"}}'));
+  try {
+    const out = await new Promise((resolve) =>
+      execFile('node', ['scripts/prereview.mjs'], { env: { PATH: process.env.PATH, GITHUB_TOKEN: 't', GITHUB_REPOSITORY: 'o/r', GITHUB_API_URL: gh.url, GITHUB_MODELS_URL: ai.url } }, (err, stdout, stderr) => resolve({ code: err?.code || 0, stdout, stderr })),
+    );
+    assert.equal(out.code, 0, out.stderr);
+    assert.match(out.stdout, /daily limit reached.*stopping/);
+    assert.deepEqual(posted, [], 'no comment posted');
+  } finally {
+    gh.server.close();
+    ai.server.close();
+  }
 });
