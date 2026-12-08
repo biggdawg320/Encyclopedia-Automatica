@@ -1,0 +1,27 @@
+title: AI Winter
+summary: A stretch of years in which funding, students and confidence drain out of artificial intelligence after promises outrun results. Historians still argue about how many winters there were, and how deep.
+hook: "the phrase **AI winter** was borrowed from the nuclear winter debate and was already in use at a 1984 panel of AI researchers"
+kind: concept
+infobox:
+  field: History of artificial intelligence
+  year: 1984
+tags: [history, funding, hype, expert-systems]
+related: [expert-system, perceptron, deep-learning, curse-of-dimensionality, combinatorial-explosion, machine-translation]
+sources:
+  - title: "Automatic Language Processing Advisory Committee (1966), Language and Machines: Computers in Translation and Linguistics, National Research Council"
+    url: https://aclanthology.org/www.mt-archive.info/ALPAC-1966.pdf
+  - title: "Lighthill (1973), Artificial Intelligence: A General Survey, report to the Science Research Council"
+    url: https://www.aiai.ed.ac.uk/events/lighthill1973/lighthill.pdf
+  - title: "Agar (2020), What is science for? The Lighthill report on artificial intelligence reinterpreted, British Journal for the History of Science 53(3)"
+    url: https://doi.org/10.1017/S0007087420000230
+  - title: "Haigh (2023), There Was No 'First AI Winter', Communications of the ACM 66(12)"
+    url: https://cacm.acm.org/magazines/2023/12/278152-there-was-no-first-ai-winter/fulltext
+  - title: "Haigh (2024), How the AI Boom Went Bust, Communications of the ACM 67(2)"
+    url: https://doi.org/10.1145/3634901
+  - title: "National Research Council (1999), Funding a Revolution: Government Support for Computing Research, chapter 9: Developments in Artificial Intelligence"
+    url: https://nap.nationalacademies.org/read/6323/chapter/11
+  - title: "McDermott et al. (1985), The Dark Ages of AI: A Panel Discussion at AAAI-84, AI Magazine 6(3)"
+    url: https://ojs.aaai.org/index.php/aimagazine/article/view/494
+demo:
+  title: Make the computer a billion times faster
+  description: Choose how many options each step has, then speed the computer up and see how few extra steps of search it buys.
