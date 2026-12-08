@@ -1,0 +1,34 @@
+title: Autoencoder
+summary: A neural network trained to rebuild its own input after squeezing it through a narrow code, so the code has to keep what matters. It needs no labels, and its linear form is closely tied to principal component analysis.
+hook: "a 2006 deep **autoencoder** rebuilt handwritten digits from only 30 numbers each, with less than a quarter of the squared error that PCA with 30 components gave"
+kind: concept
+infobox:
+  field: "Machine learning, neural networks"
+  also_known_as: "Auto-associative multilayer perceptron (older name)"
+  year: "1980s"
+  key_results: "With a linear decoder and squared error, it learns the same subspace as PCA; deep nonlinear ones can reconstruct better"
+  used_in: "Dimensionality reduction, feature learning, anomaly detection, and the compression stage of latent diffusion models"
+tags: [neural-networks, unsupervised-learning, representation-learning, dimensionality-reduction]
+related: [principal-component-analysis, dimensionality-reduction, unsupervised-learning, variational-autoencoder, latent-space, backpropagation, gradient-descent, diffusion-model]
+sources:
+  - title: "Goodfellow, Bengio & Courville (2016), Deep Learning, chapter 14: Autoencoders, MIT Press"
+    url: https://www.deeplearningbook.org/contents/autoencoders.html
+  - title: "Hinton & Salakhutdinov (2006), Reducing the dimensionality of data with neural networks, Science 313, 504-507"
+    url: https://doi.org/10.1126/science.1127647
+  - title: "Baldi & Hornik (1989), Neural networks and principal component analysis: Learning from examples without local minima, Neural Networks 2, 53-58"
+    url: https://doi.org/10.1016/0893-6080(89)90014-2
+  - title: "Bourlard & Kamp (1988), Auto-association by multilayer perceptrons and singular value decomposition, Biological Cybernetics 59, 291-294"
+    url: https://doi.org/10.1007/BF00332918
+  - title: "Bourlard & Kabil (2022), Autoencoders reloaded, Biological Cybernetics 116, 389-406"
+    url: https://doi.org/10.1007/s00422-022-00937-6
+  - title: "Vincent, Larochelle, Bengio & Manzagol (2008), Extracting and composing robust features with denoising autoencoders, ICML 2008"
+    url: https://icml.cc/imls/conferences/2008/papers/592.pdf
+  - title: "Kingma & Welling (2013), Auto-Encoding Variational Bayes, arXiv:1312.6114"
+    url: https://arxiv.org/abs/1312.6114
+  - title: "Rombach, Blattmann, Lorenz, Esser & Ommer (2022), High-Resolution Image Synthesis with Latent Diffusion Models, CVPR 2022, arXiv:2112.10752"
+    url: https://arxiv.org/abs/2112.10752
+  - title: "Sakurada & Yairi (2014), Autoencoder dimensionality reduction for spacecraft anomaly detection (Japanese paper), JSAI 2014"
+    url: https://www.ai-gakkai.or.jp/jsai2014/webprogram/2014/pdf/94.pdf
+demo:
+  title: Squeeze 2-D points through one number
+  description: Train a tiny autoencoder that must describe each 2-D point with a single number. Switch its hidden units between linear and tanh and compare its error with the best straight line (PCA).
