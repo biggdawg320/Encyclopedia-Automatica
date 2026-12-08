@@ -1,0 +1,30 @@
+title: AlexNet
+summary: The deep convolutional neural network that won the 2012 ImageNet contest by a wide margin, trained on two graphics cards. Its win helped turn deep learning from a niche approach into the mainstream of image recognition.
+hook: "the **AlexNet** network, which won the 2012 ImageNet contest, took five to six days to train on two graphics cards with 3 GB of memory each"
+kind: system
+infobox:
+  field: "Computer vision, deep learning"
+  created_by: "Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton"
+  year: 2012
+  rules: "Five convolutional and three fully connected layers, ReLU units, dropout, trained by stochastic gradient descent on two GPUs"
+  behaviour: "Labels a photograph with one of 1000 ImageNet categories; 15.3% top-5 error in the 2012 contest, against 26.2% for the runner-up"
+tags: [computer-vision, deep-learning, imagenet, gpu, image-classification]
+related: [convolutional-neural-network, deep-learning, relu, dropout, overfitting, backpropagation, softmax, adversarial-example]
+sources:
+  - title: "Krizhevsky, Sutskever & Hinton (2012), ImageNet Classification with Deep Convolutional Neural Networks, NeurIPS 25"
+    url: https://papers.nips.cc/paper_files/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html
+  - title: "Russakovsky et al. (2015), ImageNet Large Scale Visual Recognition Challenge, International Journal of Computer Vision"
+    url: https://arxiv.org/abs/1409.0575
+  - title: "Krizhevsky (2014), One weird trick for parallelizing convolutional neural networks, arXiv"
+    url: https://arxiv.org/abs/1404.5997
+  - title: "Hinton et al. (2012), Improving neural networks by preventing co-adaptation of feature detectors, arXiv"
+    url: https://arxiv.org/abs/1207.0580
+  - title: "Ciresan et al. (2011), Flexible, High Performance Convolutional Neural Networks for Image Classification, IJCAI 2011"
+    url: https://ijcai.org/proceedings/2011/210
+  - title: "LeCun, Bottou, Bengio & Haffner (1998), Gradient-Based Learning Applied to Document Recognition, Proceedings of the IEEE"
+    url: https://proceedingsoftheieee.ieee.org/gradient-based-learning-applied-to-document-recognition/
+  - title: "Computer History Museum (2025), CHM Releases AlexNet Source Code"
+    url: https://computerhistory.org/blog/chm-releases-alexnet-source-code/
+demo:
+  title: Where the weights are, and where the work is
+  description: Step through AlexNet's eight layers and compare each one's share of the weights with its share of the arithmetic, then switch the two-GPU split off to see what it saved.
