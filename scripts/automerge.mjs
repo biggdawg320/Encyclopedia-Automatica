@@ -126,7 +126,7 @@ async function handle(pr) {
           `Edit the pull request description and add this block, with exactly one box ticked:\n\n` +
           '```markdown\n' + DISCLOSURE_TEMPLATE + '\n```' +
           `\n\nAI-written contributions are welcome here; the disclosure just has to be honest. ` +
-          `Nothing else needs to change: the next check picks up the edit. See [CONTRIBUTING.md](https://github.com/${gh.repo}/blob/main/CONTRIBUTING.md#ai-disclosure-required).`,
+          `Nothing else needs to change: the next check picks up the edit. **If it's still missing 24 hours after this comment, the pull request is closed automatically**; you can open a new one with the disclosure. See [CONTRIBUTING.md](https://github.com/${gh.repo}/blob/main/CONTRIBUTING.md#ai-disclosure-required).`,
       );
     }
     return 'needs-disclosure';
@@ -146,7 +146,7 @@ async function handle(pr) {
           `${how}\n\n` +
           `What's missing now:\n${review.problems.map((p) => `- ${p}`).join('\n')}\n\n` +
           `The skills are in [\`.agents/skills/\`](https://github.com/${gh.repo}/tree/main/.agents/skills). An honest "needs work" is fine to report, but fixing what the grade finds before review is quicker for everyone. ` +
-          `Editing the description is enough: the next check picks up the change. See [CONTRIBUTING.md](https://github.com/${gh.repo}/blob/main/CONTRIBUTING.md#self-review-required).`,
+          `Editing the description is enough: the next check picks up the change. **If it's still missing 24 hours after this comment, the pull request is closed automatically**; you can open a new one with the report. See [CONTRIBUTING.md](https://github.com/${gh.repo}/blob/main/CONTRIBUTING.md#self-review-required).`,
       );
     }
     return 'needs-self-review';

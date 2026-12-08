@@ -1,0 +1,46 @@
+# Issue claims (/claim, /unclaim, at most 2 per account, lapsing after 24 hours without a
+# pull request) and closing pull requests whose requested changes go unaddressed for 24 hours.
+#
+# Security notes:
+# - issue_comment, schedule and workflow_dispatch always run this file and the scripts as they
+#   are on main. Comments are read as data; no PR code is checked out or run.
+# - No packages are installed (scripts/claims.mjs has no dependencies).
+# - Comments made with GITHUB_TOKEN don't trigger workflows, so the bot can't loop on itself.
+name: Claims
+
+on:
+  issue_comment:
+    types: [created]
+  schedule:
+    - cron: '33 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: claims
+  cancel-in-progress: false
+
+jobs:
+  claims:
+    # On comments, only issues (not pull requests) can carry claims; the hourly sweep does the rest.
+    if: github.event_name != 'issue_comment' || !github.event.issue.pull_request
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+          sparse-checkout: scripts
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - run: node scripts/claims.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

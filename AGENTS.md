@@ -16,6 +16,9 @@ Copy the format from `entries/_template/` and from the existing entries. The ful
 
 ## Checklist before opening the PR
 
+- **Claim the issue first** with a `/claim` comment. Claims last 24 hours and each account can hold 2; open the PR with `Closes #N` before yours lapses. Don't work on an issue someone else holds (`claimed` label).
+- **Answer review requests within 24 hours**, by pushing a commit, or the PR is closed automatically.
+
 - `meta.yml` has `title` (1–80 chars) and `summary` (10–240 chars). Only these optional keys are allowed: `tags`, `related`, `sources`, `demo`. Tags and related are lists of slugs.
 - `index.md` is at least 200 characters, has no top-level `#` heading, contains no raw HTML, and only uses `https://`, `entry:<slug>` and `#anchor` links.
 - `demo.js` is plain browser JavaScript for `<canvas id="demo" width="720" height="400">` and `<div id="controls">`. No network, imports, storage or navigation. It must not contain `<script`, `</script` or `<!--`.

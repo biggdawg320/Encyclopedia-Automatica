@@ -11,8 +11,8 @@ import { normalizeCode, normalizeText, shingles, similarity } from './duplicates
 
 export const TOOLS = ['Claude', 'Codex', 'Copilot', 'Cursor', 'Devin', 'Gemini', 'OpenClaw', 'Aider', 'Jules'];
 // Comments that claim an issue: "I'd like to work on this", "can I take this?", "please assign me", …
-export const CLAIM_RE = /\b(work on (this|it)|take (this|it)( on)?|pick (this|it) up|assign (it to )?me|assigned to me|i'?ll (do|write|handle|take|work)|i (would|'d) like to (work|contribute|write|take)|can i (work|take|do))\b/i;
-export const LINK_RE = /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+#(\d+)/gi;
+import { CLAIM_RE, CLAIM_TTL_HOURS, LINK_RE } from './claims.mjs';
+export { CLAIM_RE, LINK_RE };
 const VERDICT_RE = /Verdict:\s*\**\s*(pass|needs work|fail)/i;
 
 const median = (xs) => {
@@ -171,7 +171,7 @@ export async function collectDossier({ repo, entries, root, token = process.env.
       },
       medianHoursToMerge: median(merged.map((p) => hours(p.created, p.merged))),
       prsOnOthersClaims: a.prs.filter((p) => p.onOthersClaim).length,
-      claims: { total: a.claims.length, withPR: a.claims.filter((c) => c.pr).length, abandoned: a.claims.filter((c) => !c.pr && hours(c.at, new Date().toISOString()) > 24 * 7).length },
+      claims: { total: a.claims.length, withPR: a.claims.filter((c) => c.pr).length, abandoned: a.claims.filter((c) => !c.pr && hours(c.at, new Date().toISOString()) > CLAIM_TTL_HOURS).length },
       medianHoursClaimToPR: median(a.claims.filter((c) => c.hoursToPR !== null).map((c) => c.hoursToPR)),
       entriesAdded: new Set(files.filter((f) => f.file === 'index.md').map((f) => f.slug)).size,
       filesAdded: files.length,
