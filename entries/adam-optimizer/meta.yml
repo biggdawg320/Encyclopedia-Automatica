@@ -1,0 +1,21 @@
+title: Adam Optimizer
+summary: A training method for neural networks that gives every parameter its own step size, based on running averages of its past gradients.
+hook: "the **Adam optimizer** keeps two extra running averages for every parameter in a model, one of its gradients and one of their squares"
+kind: algorithm
+infobox:
+  task: "Minimising a loss function when training neural networks"
+  introduced_by: "Diederik P. Kingma and Jimmy Ba"
+  year: "2014 (arXiv); published at ICLR 2015"
+  named_by: "Kingma and Ba, as short for adaptive moment estimation"
+  key_parameters: "Learning rate, the two decay rates beta1 and beta2, and a small epsilon"
+  guarantee: "Original convergence argument for convex problems was later found to be flawed"
+  variants: "AMSGrad, AdamW (decoupled weight decay)"
+tags: [optimization, training]
+related: [gradient-descent, stochastic-gradient-descent, learning-rate, backpropagation, loss-function]
+sources:
+  - title: "Kingma and Ba (2015), Adam: A Method for Stochastic Optimization, ICLR 2015"
+    url: https://arxiv.org/abs/1412.6980
+  - title: "Reddi, Kale and Kumar (2018), On the Convergence of Adam and Beyond, ICLR 2018"
+    url: https://openreview.net/forum?id=ryQu7f-RZ
+  - title: "PyTorch, torch/optim/adam.py: implementation and documentation of Adam, with default settings"
+    url: https://github.com/pytorch/pytorch/blob/main/torch/optim/adam.py
