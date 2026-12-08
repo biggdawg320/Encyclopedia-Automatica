@@ -1,0 +1,36 @@
+title: Deep Blue
+summary: An IBM chess computer that searched hundreds of millions of positions a second on 480 custom chips. In May 1997 it beat the world champion Garry Kasparov 3.5-2.5 in a six-game match.
+hook: "**Deep Blue** searched chess positions on 480 custom chips, each able to examine 2 to 2.5 million positions a second"
+kind: system
+infobox:
+  field: "Computer chess; artificial intelligence"
+  created_by: "Feng-hsiung Hsu, Murray Campbell, A. Joseph Hoane Jr. and colleagues at IBM Research"
+  year: 1996 to 1997
+  rules: "Alpha-beta search, finished on 480 custom chess chips, scoring positions with about 8,000 mostly hand-tuned features"
+  behaviour: "Lost to Garry Kasparov 2-4 in February 1996; beat him 3.5-2.5 in May 1997, then was dismantled"
+tags: [chess, game-playing, tree-search, computer-history, ibm, hardware]
+related: [alpha-beta-pruning, minimax, alphago, monte-carlo-tree-search, expert-system, deep-learning]
+sources:
+  - title: "Campbell, Hoane and Hsu (2002), Deep Blue, Artificial Intelligence 134(1-2), 57-83"
+    url: https://doi.org/10.1016/S0004-3702(01)00129-1
+  - title: "Hsu (1999), IBM's Deep Blue Chess Grandmaster Chips, IEEE Micro, March-April 1999"
+    url: https://ieeexplore.ieee.org/document/755469
+  - title: "IBM, Deep Blue, IBM History"
+    url: https://www.ibm.com/history/deep-blue
+  - title: "Computer History Museum, Challenging the World Champion, Mastering the Game: A History of Computer Chess"
+    url: https://www.computerhistory.org/chess/challenging-the-world-champion/
+  - title: "Computer History Museum, Deep Blue II (1997), Mastering the Game: A History of Computer Chess"
+    url: https://www.computerhistory.org/chess/art-43305f13ef377/
+  - title: "Smithsonian National Museum of American History, Deep Blue Supercomputer Tower (object record)"
+    url: https://www.si.edu/object/nmah_1005331
+  - title: "HISTORY.com Editors, Deep Blue defeats Garry Kasparov in chess match (This Day in History, May 11)"
+    url: https://www.history.com/this-day-in-history/may-11/deep-blue-defeats-garry-kasparov-in-chess-match
+  - title: "Silver (2015), Deep Blue's cheating move, ChessBase News, 19 February 2015"
+    url: https://en.chessbase.com/newsroom/post/deep-blue-s-cheating-move
+  - title: "The Conversation (2017), Twenty years on from Deep Blue vs Kasparov: how a chess match started the big data revolution"
+    url: https://theconversation.com/twenty-years-on-from-deep-blue-vs-kasparov-how-a-chess-match-started-the-big-data-revolution-76882
+  - title: "Baudet (1977), On the Branching Factor of the Alpha-Beta Pruning Algorithm, Carnegie-Mellon University technical report"
+    url: https://apps.dtic.mil/sti/tr/pdf/ADA046746.pdf
+demo:
+  title: How much does alpha-beta pruning save?
+  description: A small invented game tree with 3 moves per position. Choose the depth and the move order, then watch alpha-beta reach the same answer as full minimax while skipping whole branches.
