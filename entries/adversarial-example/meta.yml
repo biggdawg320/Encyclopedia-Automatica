@@ -1,0 +1,36 @@
+title: Adversarial Example
+summary: An input changed, often by an amount too small to notice, so that a machine-learning model gets it wrong. Adversarial examples show how fragile an accurate model can be, and how it can be attacked on purpose.
+hook: "a faint, carefully aimed pattern added to a photo of a panda made an image classifier call it a gibbon with 99.3% confidence, a famous **adversarial example**"
+kind: concept
+infobox:
+  field: "Machine learning, computer security"
+  named_by: "Szegedy and colleagues"
+  year: 2013
+  key_results: "Linear explanation of the vulnerability; transfer of examples between models"
+  used_in: "Adversarial training; stress-testing models and defences"
+tags: [machine-learning, security, robustness, deep-learning, computer-vision]
+related: [gradient-descent, softmax, overfitting, curse-of-dimensionality, perceptron, loss-function, backpropagation, support-vector-machine, large-language-model]
+sources:
+  - title: "Szegedy et al. (2014), Intriguing properties of neural networks, ICLR 2014"
+    url: https://arxiv.org/abs/1312.6199
+  - title: "Goodfellow, Shlens & Szegedy (2015), Explaining and Harnessing Adversarial Examples, ICLR 2015"
+    url: https://arxiv.org/abs/1412.6572
+  - title: "Biggio et al. (2013), Evasion attacks against machine learning at test time, ECML PKDD 2013 (arXiv copy of the paper)"
+    url: https://arxiv.org/abs/1708.06131
+  - title: "Papernot et al. (2017), Practical Black-Box Attacks against Machine Learning, ASIA CCS 2017"
+    url: https://arxiv.org/abs/1602.02697
+  - title: "Madry et al. (2018), Towards Deep Learning Models Resistant to Adversarial Attacks, ICLR 2018"
+    url: https://arxiv.org/abs/1706.06083
+  - title: "Ilyas et al. (2019), Adversarial Examples Are Not Bugs, They Are Features, NeurIPS 2019"
+    url: https://arxiv.org/abs/1905.02175
+  - title: "Kurakin, Goodfellow & Bengio (2017), Adversarial examples in the physical world, ICLR 2017 workshop track"
+    url: https://arxiv.org/abs/1607.02533
+  - title: "Eykholt et al. (2018), Robust Physical-World Attacks on Deep Learning Visual Classification, CVPR 2018 (the arXiv title is Robust Physical-World Attacks on Deep Learning Models)"
+    url: https://arxiv.org/abs/1707.08945
+  - title: "Athalye, Carlini & Wagner (2018), Obfuscated Gradients Give a False Sense of Security: Circumventing Defenses to Adversarial Examples, ICML 2018"
+    url: https://arxiv.org/abs/1802.00420
+  - title: "Zou et al. (2023), Universal and Transferable Adversarial Attacks on Aligned Language Models, arXiv"
+    url: https://arxiv.org/abs/2307.15043
+demo:
+  title: Aimed nudges versus random noise
+  description: A toy classifier adds up one faint vote from every pixel. Slide the nudge size and the number of pixels, and compare nudges aimed at the model's weights with random ones of the same size.
