@@ -89,8 +89,8 @@ function addSlider(text, min, max, step, value, format, onInput) {
   return input;
 }
 
-addSlider('Drift (mean of x before)', -50, 50, 5, state.driftT, (v) => signed1(v / 10), (v) => { state.driftT = v; refresh(); });
-addSlider('Spread (std. dev. of x before)', 5, 30, 1, state.spreadT, (v) => f1(v / 10), (v) => { state.spreadT = v; refresh(); });
+addSlider('Drift: centre the values are drawn around', -50, 50, 5, state.driftT, (v) => signed1(v / 10), (v) => { state.driftT = v; refresh(); });
+addSlider('Spread: scale of the values drawn', 5, 30, 1, state.spreadT, (v) => f1(v / 10), (v) => { state.spreadT = v; refresh(); });
 addSlider('Batch size', 2, MAXM, 1, state.m, (v) => String(v), (v) => { state.m = v; state.draws = [state.draws[state.draws.length - 1]]; refresh(); });
 
 const drawButton = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Draw a new batch' });
@@ -111,7 +111,7 @@ table.style.fontSize = '14px';
 const caption = document.createElement('caption');
 caption.style.textAlign = 'left';
 const thead = document.createElement('thead');
-thead.innerHTML = '<tr><th scope="col">Batch</th><th scope="col">Mean</th><th scope="col">Std. dev.</th><th scope="col">Average sigmoid slope</th></tr>';
+thead.innerHTML = '<tr><th scope="col">Values</th><th scope="col">Mean</th><th scope="col">Std. dev.</th><th scope="col">Average sigmoid slope</th></tr>';
 const tbody = document.createElement('tbody');
 const rows = ['Before', 'After (γ = 1, β = 0)'].map((name) => {
   const tr = document.createElement('tr');
@@ -131,7 +131,7 @@ controls.append(tableBox);
 const note = document.createElement('p');
 note.style.flexBasis = '100%';
 note.style.fontSize = '13px';
-note.textContent = 'Toy model: one feature, no training, ε = 0.00001. The slope is the sigmoid’s derivative, at most 0.25. The pinned example (diamond) is always one spread above the drift. Moving drift or spread shifts the top plot but leaves the bottom plot almost unchanged.';
+note.textContent = 'Toy model: one feature, no training, ε = 0.00001. Drift and spread set where the values are drawn from; the table shows what the batch actually contains. The slope is the sigmoid’s derivative, at most 0.25. The pinned example (diamond) is always one spread above the drift. Moving drift or spread shifts the top plot but leaves the bottom plot almost unchanged.';
 controls.append(note);
 
 // ---------- Drawing (decorative; every result is also in the controls) ----------
@@ -203,7 +203,7 @@ function refresh() {
     rows[i][1].textContent = f2(st.sd);
     rows[i][2].textContent = f4(st.avgSlope);
   });
-  caption.textContent = `One batch of ${state.m} values`;
+  caption.textContent = `Measured on this batch of ${state.m} values (it differs a little from the drift and spread set above)`;
   const history = draws.map((z) => f2(batchOf(z).xh[0]));
   status.value = `Pinned example: ${f1(b.xs[0])} before, ${f2(b.xh[0])} after normalization. Its normalized value in the last ${draws.length} batch${draws.length === 1 ? '' : 'es'} of ${state.m}, oldest first: ${history.join(', ')}.`;
   canvas.setAttribute('role', 'img');
