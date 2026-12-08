@@ -322,7 +322,7 @@ function draw() {
   ctx.moveTo(gx, gy - 4);
   ctx.lineTo(gx + 12, gy - 4);
   ctx.stroke();
-  text('every output the decoder can make', gx + 20, gy, 12, MUTED);
+  text('decoder output over the data codes', gx + 20, gy, 12, MUTED);
   gy += 20;
   ctx.strokeStyle = RUST;
   ctx.lineWidth = 2.5;
