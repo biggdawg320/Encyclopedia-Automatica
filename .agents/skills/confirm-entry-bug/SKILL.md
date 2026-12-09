@@ -1,6 +1,6 @@
 ---
 name: confirm-entry-bug
-description: Check a reported bug in an Encyclopedia Automatica entry (an issue titled "[bug] <slug>: …") against its source, then confirm it or close it with the reason. Use when reviewing open issues labelled entry-bug that are not yet confirmed. Needs write access to label issues.
+description: 'Check a reported bug in an Encyclopedia Automatica entry (an issue titled "[bug] <slug>: …") against its source, then confirm it or close it with the reason. Use when reviewing open issues labelled entry-bug that are not yet confirmed. Needs write access to label issues.'
 ---
 
 # Confirm a bug in an entry
