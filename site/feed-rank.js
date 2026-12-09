@@ -162,10 +162,13 @@
       for (const [j, s] of a.r) if (items[j] === b) return s;
       return 0;
     };
+    const streakSubject = () => {
+      const lastTwo = picked.slice(-2);
+      return lastTwo.length === 2 && lastTwo[0].a === lastTwo[1].a ? lastTwo[0].a : null;
+    };
     const takeBest = () => {
       const recent = picked.slice(-3);
-      const lastTwo = picked.slice(-2);
-      const streak = lastTwo.length === 2 && lastTwo[0].a === lastTwo[1].a ? lastTwo[0].a : null;
+      const streak = streakSubject();
       const skipStreak = streak && fresh.some((c) => c.it.a !== streak);
       let bi = -1;
       let bv = -Infinity;
@@ -181,7 +184,9 @@
     };
     // Exploration: something the reader's history doesn't point to, from the subject they have seen least.
     const takeExplore = () => {
-      const pool = fresh.filter((c) => c.parts.affinity < 0.25);
+      const streak = streakSubject();
+      const skipStreak = streak && fresh.some((c) => c.it.a !== streak);
+      const pool = fresh.filter((c) => c.parts.affinity < 0.25 && !(skipStreak && c.it.a === streak));
       if (!pool.length) return null;
       const shown = new Map();
       for (const p of picked) shown.set(p.a, (shown.get(p.a) || 0) + 1);

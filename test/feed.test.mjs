@@ -187,6 +187,27 @@ test('session: no three cards in a row from one subject for a reader with histor
   }
 });
 
+test('session: exploration does not extend a two-card streak into three', () => {
+  // Two subjects, three entries each, all unrelated to each other and to the one liked
+  // (but unread) entry that turns exploration on — so every one of them stays eligible for
+  // the explore pool, and a same-subject pair landing right before an explore pick is possible.
+  const lib = [
+    entry('x-alpha', 'x', 'zebra kangaroo volcano canyon'),
+    entry('x-beta', 'x', 'giraffe meteor desert dune'),
+    entry('x-gamma', 'x', 'octopus glacier tundra fjord'),
+    entry('y-delta', 'y', 'turnip cathedral asteroid bridge'),
+    entry('y-epsilon', 'y', 'walrus pyramid avalanche tower'),
+    entry('y-zeta', 'y', 'mongoose comet plateau harbor'),
+    entry('decoy-topic', 'decoy', 'quantum lullaby xylophone orchard'),
+  ];
+  const data = buildFeedIndex({ entries: lib });
+  for (let seed = 1; seed <= 150; seed++) {
+    const cards = F.session(data, F.emptyProfile(), { day: DAY, seed, read: ['decoy-topic'] }).next(6);
+    const areas = cards.map((c) => c.item.a);
+    for (let i = 2; i < areas.length; i++) assert.ok(!(areas[i] === areas[i - 1] && areas[i] === areas[i - 2]), `seed ${seed}: three in a row ${areas.join(' ')}`);
+  }
+});
+
 test('session: cards shown and skipped sink, new entries rise, excluded ones are left out', () => {
   const lib = [entry('old-one', 'other', 'apples'), entry('new-one', 'other', 'oranges', { added: new Date((DAY - 1) * 86400000).toISOString().slice(0, 10) }), entry('skipped', 'other', 'pears')];
   const p = F.emptyProfile();
