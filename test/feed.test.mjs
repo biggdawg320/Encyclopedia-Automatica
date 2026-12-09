@@ -175,6 +175,18 @@ test('session: no more than two cards in a row from one subject while others are
   for (let i = 2; i < areas.length; i++) assert.ok(!(areas[i] === areas[i - 1] && areas[i] === areas[i - 2]), areas.join(' '));
 });
 
+test('session: no three cards in a row from one subject for a reader with history', () => {
+  const many = [];
+  for (let i = 0; i < 6; i++) many.push(entry(`ai-${i}`, 'ai', `neural network training loss gradient topic${i}`, { demos: 1 }));
+  for (let i = 0; i < 6; i++) many.push(entry(`phys-${i}`, 'physics', `light waves interference photon subject${i}`));
+  const data = buildFeedIndex({ entries: many });
+  for (let seed = 1; seed <= 20; seed++) {
+    const cards = F.session(data, F.emptyProfile(), { day: DAY, seed, read: ['phys-0', 'phys-1'] }).next(8);
+    const areas = cards.map((c) => c.item.a);
+    for (let i = 2; i < areas.length; i++) assert.ok(!(areas[i] === areas[i - 1] && areas[i] === areas[i - 2]), `seed ${seed}: three in a row ${areas.join(' ')}`);
+  }
+});
+
 test('session: cards shown and skipped sink, new entries rise, excluded ones are left out', () => {
   const lib = [entry('old-one', 'other', 'apples'), entry('new-one', 'other', 'oranges', { added: new Date((DAY - 1) * 86400000).toISOString().slice(0, 10) }), entry('skipped', 'other', 'pears')];
   const p = F.emptyProfile();

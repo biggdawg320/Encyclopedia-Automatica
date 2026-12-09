@@ -120,7 +120,7 @@ score = 1.2 × tanh(Σ interest(j) × similarity(candidate, j))    similar to wh
 
 1. Every 7th card is the next **wanted** entry.
 2. Every 5th card, once the reader has a history, is **exploration**: a random unread entry that their history does not point to, from the subject they have seen least.
-3. Otherwise, the unread entry with the best score after **diversity** penalties: −0.6 × its similarity to the closest of the last three cards, and −0.3 if the last two cards were both from its subject.
+3. Otherwise, the unread entry with the best score after a **diversity** penalty (−0.6 × its similarity to the closest of the last three cards), skipping any entry that would make three cards in a row from one subject unless no other subject has an unread entry left.
 4. When no unread entry is left, entries already read follow, best first, labelled as read. Then the feed says it has ended.
 
 Entries marked "less like this" are not shown again. After a "more" or "less", the cards not yet on screen are ranked again.

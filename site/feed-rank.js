@@ -15,7 +15,6 @@
     skip: 0.25, // each time it was shown and not opened (up to 4)
     jitter: 0.15, // random spread, so two visits don't look the same
     similarToRecent: 0.6, // diversity: too close to the last cards picked
-    sameArea: 0.3, // diversity: third card in a row from one subject
     exploreEvery: 5, // every n-th card is picked from outside the reader's interests
     wantedEvery: 7, // every n-th card is an entry nobody has written yet
   };
@@ -166,14 +165,16 @@
     const takeBest = () => {
       const recent = picked.slice(-3);
       const lastTwo = picked.slice(-2);
+      const streak = lastTwo.length === 2 && lastTwo[0].a === lastTwo[1].a ? lastTwo[0].a : null;
+      const skipStreak = streak && fresh.some((c) => c.it.a !== streak);
       let bi = -1;
       let bv = -Infinity;
       fresh.forEach((c, i) => {
+        if (skipStreak && c.it.a === streak) return; // would make three in a row while another subject is unread
         let v = c.score;
         let close = 0;
         for (const p of recent) close = Math.max(close, neighbour(c.it, p), neighbour(p, c.it));
         v -= W.similarToRecent * close;
-        if (lastTwo.length === 2 && lastTwo.every((p) => p.a === c.it.a)) v -= W.sameArea;
         if (v > bv) [bi, bv] = [i, v];
       });
       return bi < 0 ? null : fresh.splice(bi, 1)[0];
